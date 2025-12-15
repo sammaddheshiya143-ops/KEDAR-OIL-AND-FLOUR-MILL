@@ -1,0 +1,202 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2685.2">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="en"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1">&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1">&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
+<p class="p1">&lt;title&gt;Oil &amp; Flour Mill Shop&lt;/title&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;style&gt;</p>
+<p class="p1">*{box-sizing:border-box;font-family:Arial,sans-serif}</p>
+<p class="p1">body{margin:0;background:#f2f2f2}</p>
+<p class="p1">.container{max-width:1000px;margin:auto;background:#fff;padding:15px}</p>
+<p class="p1">h1,h2{text-align:center}</p>
+<p class="p1">nav{display:flex;gap:10px;margin-bottom:15px}</p>
+<p class="p1">nav button{flex:1;padding:12px;font-size:16px;cursor:pointer}</p>
+<p class="p1">section{margin-top:15px}</p>
+<p class="p1">.hidden{display:none}</p>
+<p class="p1">table{width:100%;border-collapse:collapse;margin-top:10px}</p>
+<p class="p1">th,td{border:1px solid #ccc;padding:8px;text-align:center}</p>
+<p class="p1">input,select,button{width:100%;padding:10px;margin-top:6px;font-size:16px}</p>
+<p class="p1">.success{color:green;text-align:center}</p>
+<p class="p2"><br></p>
+<p class="p1">@media(max-width:600px){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>nav{flex-direction:column}</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">@media print{</p>
+<p class="p1"><span class="Apple-converted-space"> </span>body *{visibility:hidden}</p>
+<p class="p1"><span class="Apple-converted-space"> </span>#bill,#bill *{visibility:visible}</p>
+<p class="p1"><span class="Apple-converted-space"> </span>#bill{position:absolute;left:0;top:0;width:100%}</p>
+<p class="p1">}</p>
+<p class="p1">&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div class="container"&gt;</p>
+<p class="p1">&lt;h1&gt;🛒 Oil &amp; Flour Mill Shop&lt;/h1&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;nav&gt;</p>
+<p class="p1">&lt;button onclick="show('inventory')"&gt;Inventory&lt;/button&gt;</p>
+<p class="p1">&lt;button onclick="show('sell')"&gt;Sell&lt;/button&gt;</p>
+<p class="p1">&lt;button onclick="show('sales')"&gt;Sales&lt;/button&gt;</p>
+<p class="p1">&lt;/nav&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;!-- INVENTORY --&gt;</p>
+<p class="p1">&lt;section id="inventory"&gt;</p>
+<p class="p1">&lt;h2&gt;Inventory&lt;/h2&gt;</p>
+<p class="p1">&lt;table id="inventoryTable"&gt;&lt;/table&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;h3&gt;Update Inventory&lt;/h3&gt;</p>
+<p class="p1">&lt;select id="invProduct"&gt;&lt;/select&gt;</p>
+<p class="p1">&lt;input type="number" id="invPrice" placeholder="Price"&gt;</p>
+<p class="p1">&lt;input type="number" id="invStock" placeholder="Add Stock"&gt;</p>
+<p class="p1">&lt;button onclick="updateInventory()"&gt;Update&lt;/button&gt;</p>
+<p class="p1">&lt;p class="success" id="invMsg"&gt;&lt;/p&gt;</p>
+<p class="p1">&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;!-- SELL --&gt;</p>
+<p class="p1">&lt;section id="sell" class="hidden"&gt;</p>
+<p class="p1">&lt;h2&gt;Sell Product&lt;/h2&gt;</p>
+<p class="p1">&lt;input id="customer" placeholder="Customer Name"&gt;</p>
+<p class="p1">&lt;select id="sellProduct"&gt;&lt;/select&gt;</p>
+<p class="p1">&lt;input type="number" id="sellQty" placeholder="Quantity"&gt;</p>
+<p class="p1">&lt;button onclick="sellProduct()"&gt;Sell &amp; Generate Bill&lt;/button&gt;</p>
+<p class="p1">&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;!-- BILL --&gt;</p>
+<p class="p1">&lt;section id="bill" class="hidden"&gt;</p>
+<p class="p1">&lt;h2&gt;🧾 BILL&lt;/h2&gt;</p>
+<p class="p1">&lt;p&gt;&lt;b&gt;Customer:&lt;/b&gt; &lt;span id="bCustomer"&gt;&lt;/span&gt;&lt;/p&gt;</p>
+<p class="p1">&lt;p&gt;&lt;b&gt;Date:&lt;/b&gt; &lt;span id="bDate"&gt;&lt;/span&gt;&lt;/p&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;table&gt;</p>
+<p class="p1">&lt;tr&gt;&lt;th&gt;Item&lt;/th&gt;&lt;th&gt;Qty&lt;/th&gt;&lt;th&gt;Price&lt;/th&gt;&lt;/tr&gt;</p>
+<p class="p1">&lt;tr&gt;</p>
+<p class="p1">&lt;td id="bProduct"&gt;&lt;/td&gt;</p>
+<p class="p1">&lt;td id="bQty"&gt;&lt;/td&gt;</p>
+<p class="p1">&lt;td id="bPrice"&gt;&lt;/td&gt;</p>
+<p class="p1">&lt;/tr&gt;</p>
+<p class="p1">&lt;/table&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;h3&gt;Total: ₹&lt;span id="bTotal"&gt;&lt;/span&gt;&lt;/h3&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;button onclick="window.print()"&gt;🖨 Print Bill&lt;/button&gt;</p>
+<p class="p1">&lt;button onclick="show('sell')"&gt;Back&lt;/button&gt;</p>
+<p class="p1">&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;!-- SALES --&gt;</p>
+<p class="p1">&lt;section id="sales" class="hidden"&gt;</p>
+<p class="p1">&lt;h2&gt;Sales Report&lt;/h2&gt;</p>
+<p class="p1">&lt;table id="salesTable"&gt;&lt;/table&gt;</p>
+<p class="p1">&lt;h3 id="totalIncome"&gt;&lt;/h3&gt;</p>
+<p class="p1">&lt;/section&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;script&gt;</p>
+<p class="p1">const PRODUCTS=[</p>
+<p class="p1">"Sunflower Oil","Mustard Oil","Groundnut Oil",</p>
+<p class="p1">"Wheat Flour","Maida","Besan"</p>
+<p class="p1">];</p>
+<p class="p2"><br></p>
+<p class="p1">function init(){</p>
+<p class="p1"><span class="Apple-converted-space"> </span>if(!localStorage.inventory){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let inv={};</p>
+<p class="p1"><span class="Apple-converted-space">  </span>PRODUCTS.forEach(p=&gt;inv[p]={price:0,stock:0});</p>
+<p class="p1"><span class="Apple-converted-space">  </span>localStorage.inventory=JSON.stringify(inv);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>localStorage.sales=JSON.stringify([]);</p>
+<p class="p1"><span class="Apple-converted-space"> </span>}</p>
+<p class="p1"><span class="Apple-converted-space"> </span>loadInventory();loadProducts();</p>
+<p class="p1">}</p>
+<p class="p1">window.onload=init;</p>
+<p class="p2"><br></p>
+<p class="p1">function show(id){</p>
+<p class="p1"><span class="Apple-converted-space"> </span>document.querySelectorAll("section").forEach(s=&gt;s.classList.add("hidden"));</p>
+<p class="p1"><span class="Apple-converted-space"> </span>document.getElementById(id).classList.remove("hidden");</p>
+<p class="p1"><span class="Apple-converted-space"> </span>if(id==="sales")loadSales();</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function loadInventory(){</p>
+<p class="p1"><span class="Apple-converted-space"> </span>let inv=JSON.parse(localStorage.inventory);</p>
+<p class="p1"><span class="Apple-converted-space"> </span>let html="&lt;tr&gt;&lt;th&gt;Product&lt;/th&gt;&lt;th&gt;Price&lt;/th&gt;&lt;th&gt;Stock&lt;/th&gt;&lt;/tr&gt;";</p>
+<p class="p1"><span class="Apple-converted-space"> </span>for(let p in inv){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>html+=`&lt;tr&gt;&lt;td&gt;${p}&lt;/td&gt;&lt;td&gt;₹${inv[p].price}&lt;/td&gt;&lt;td&gt;${inv[p].stock}&lt;/td&gt;&lt;/tr&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space"> </span>}</p>
+<p class="p1"><span class="Apple-converted-space"> </span>inventoryTable.innerHTML=html;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function loadProducts(){</p>
+<p class="p1"><span class="Apple-converted-space"> </span>let inv=JSON.parse(localStorage.inventory);</p>
+<p class="p1"><span class="Apple-converted-space"> </span>let opt="";</p>
+<p class="p1"><span class="Apple-converted-space"> </span>for(let p in inv)opt+=`&lt;option&gt;${p}&lt;/option&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space"> </span>invProduct.innerHTML=opt;</p>
+<p class="p1"><span class="Apple-converted-space"> </span>sellProduct.innerHTML=opt;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function updateInventory(){</p>
+<p class="p1"><span class="Apple-converted-space"> </span>let inv=JSON.parse(localStorage.inventory);</p>
+<p class="p1"><span class="Apple-converted-space"> </span>let p=invProduct.value;</p>
+<p class="p1"><span class="Apple-converted-space"> </span>inv[p].price=Number(invPrice.value||inv[p].price);</p>
+<p class="p1"><span class="Apple-converted-space"> </span>inv[p].stock+=Number(invStock.value||0);</p>
+<p class="p1"><span class="Apple-converted-space"> </span>localStorage.inventory=JSON.stringify(inv);</p>
+<p class="p1"><span class="Apple-converted-space"> </span>loadInventory();</p>
+<p class="p1"><span class="Apple-converted-space"> </span>invMsg.textContent="Inventory Updated";</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function sellProduct(){</p>
+<p class="p1"><span class="Apple-converted-space"> </span>let inv=JSON.parse(localStorage.inventory);</p>
+<p class="p1"><span class="Apple-converted-space"> </span>let sales=JSON.parse(localStorage.sales);</p>
+<p class="p1"><span class="Apple-converted-space"> </span>let cust=customer.value;</p>
+<p class="p1"><span class="Apple-converted-space"> </span>let prod=sellProduct.value;</p>
+<p class="p1"><span class="Apple-converted-space"> </span>let qty=Number(sellQty.value);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space"> </span>if(inv[prod].stock&lt;qty){alert("Not enough stock");return;}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space"> </span>let total=inv[prod].price*qty;</p>
+<p class="p1"><span class="Apple-converted-space"> </span>inv[prod].stock-=qty;</p>
+<p class="p1"><span class="Apple-converted-space"> </span>sales.push({customer:cust,product:prod,quantity:qty,total});</p>
+<p class="p1"><span class="Apple-converted-space"> </span>localStorage.inventory=JSON.stringify(inv);</p>
+<p class="p1"><span class="Apple-converted-space"> </span>localStorage.sales=JSON.stringify(sales);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space"> </span>bCustomer.textContent=cust;</p>
+<p class="p1"><span class="Apple-converted-space"> </span>bDate.textContent=new Date().toLocaleString();</p>
+<p class="p1"><span class="Apple-converted-space"> </span>bProduct.textContent=prod;</p>
+<p class="p1"><span class="Apple-converted-space"> </span>bQty.textContent=qty;</p>
+<p class="p1"><span class="Apple-converted-space"> </span>bPrice.textContent="₹"+total;</p>
+<p class="p1"><span class="Apple-converted-space"> </span>bTotal.textContent=total;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space"> </span>show("bill");</p>
+<p class="p1"><span class="Apple-converted-space"> </span>loadInventory();</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function loadSales(){</p>
+<p class="p1"><span class="Apple-converted-space"> </span>let sales=JSON.parse(localStorage.sales);</p>
+<p class="p1"><span class="Apple-converted-space"> </span>let html="&lt;tr&gt;&lt;th&gt;Customer&lt;/th&gt;&lt;th&gt;Product&lt;/th&gt;&lt;th&gt;Qty&lt;/th&gt;&lt;th&gt;Total&lt;/th&gt;&lt;/tr&gt;";</p>
+<p class="p1"><span class="Apple-converted-space"> </span>let sum=0;</p>
+<p class="p1"><span class="Apple-converted-space"> </span>sales.forEach(s=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>html+=`&lt;tr&gt;&lt;td&gt;${s.customer}&lt;/td&gt;&lt;td&gt;${s.product}&lt;/td&gt;&lt;td&gt;${s.quantity}&lt;/td&gt;&lt;td&gt;₹${s.total}&lt;/td&gt;&lt;/tr&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>sum+=s.total;</p>
+<p class="p1"><span class="Apple-converted-space"> </span>});</p>
+<p class="p1"><span class="Apple-converted-space"> </span>salesTable.innerHTML=html;</p>
+<p class="p1"><span class="Apple-converted-space"> </span>totalIncome.textContent="Total Income: ₹"+sum;</p>
+<p class="p1">}</p>
+<p class="p1">&lt;/script&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
